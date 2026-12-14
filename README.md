@@ -95,8 +95,11 @@ Build your own maps: main menu → **Map Builder**, or Trick Park → More maps 
 
 ## Settings and controls
 
-- **Controls:** keyboard & mouse, PS5 / standard controllers and touch; rebind anything in Settings → Controls. Menus
-  work with a controller, with on-screen button prompts.
+- **Controls:** keyboard & mouse, PS5 / standard controllers, the Switch 2 Pro Controller and touch; rebind anything in
+  Settings → Controls. Menus work with a controller, with on-screen button prompts (B / A / Y / X on a Switch 2 Pro).
+- **Switch 2 Pro Controller (wired, Chrome or Edge on a computer):** it stays silent over USB until it's woken up, so the
+  first time a small "Switch 2 Pro Controller found" button appears in the corner: click it and pick the controller.
+  After that it wakes on its own whenever you load the game. A second, optional click turns on rumble.
 - **Game settings:** camera (Classic or Free), run style (Classic or Fluid), graphics quality (Auto holds a smooth
   frame rate), season (Winter / Summer), snowfall, time of day (always day, always night, or a day-night cycle with
   stars and a moon), squash & stretch, trick points, orb style, enemies, computer player and more.
@@ -124,8 +127,8 @@ The GitHub Pages copy has multiplayer too, with no server: browsers find each ot
 (Formerly "Orb Run", then briefly "Frosty Falls". Saved data keeps its `orbRun…` storage keys so scores, gaps and unlocks carry over.)
 
 A 3D browser game built on three.js r128: Trick Park (three maps, free roam, Collectathon, Snowball Wars and Tag,
-multiplayer) and the Map Builder. `js/input/pads.js` (Switch 2 Pro Controller support from Controller Tester) is in the
-repo but not currently loaded by `index.html`.
+multiplayer) and the Map Builder. `js/input/pads.js` adds Switch 2 Pro Controller support (from Controller Tester) and
+loads before everything else.
 
 ## How the files fit together
 
@@ -134,6 +137,7 @@ by files above it. Nothing is bundled.
 
 | Order | File | What it does |
 |---|---|---|
+| 0 | `js/input/pads.js` | Switch 2 Pro Controller support, loaded first: remaps it to the standard layout, wakes it over USB, rumble, player light, B / A / Y / X prompts |
 | 1 | `js/tuning.js` | **Every gameplay number**: gravity, jumps, speeds, ice, climbing, attacks, combo, scoring, camera |
 | 2 | `js/core.js` | Renderer, scene, lights, material helpers, season registry, trees/rocks/flowers |
 | 3 | `js/characters.js` | Rigs and wardrobes for Flipper, Parker and Tucker (plus benched Sunny, Rook and Vex), the shared face kit and beanie, spring physics for dangly bits, character table and roster |

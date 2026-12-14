@@ -3,6 +3,13 @@
 All notable changes to Snowball Wars (formerly Orb Run, then briefly Frosty Falls).
 Versions before 2.1.0 were numbered afterwards, when the project moved to GitHub; their dates weren't recorded.
 
+## [2.61.2] - 2026-12-14 — Switch 2 Pro Controller is back
+### Fixed
+- **Switch 2 Pro Controller support works again.** The 2.32.0 multiplayer update accidentally swapped out the line that
+  loads `js/input/pads.js`, so since then the controller wasn't remapped, woken or able to rumble, and menus showed
+  PlayStation symbols with it. It loads first again, and the button names on screen follow the controller in use
+  (B / A / Y / X, L / R, ZL / ZR, + / − on a Switch 2 Pro; ✕ / ○ / □ / △ on a DualSense).
+
 ## [2.61.1] - 2026-11-27 — Cleanup
 ### Changed
 - **README rewritten** for the game as it is now: the cast, customizing, the three Trick Park maps, game modes,
